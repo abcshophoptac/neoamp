@@ -1,5 +1,36 @@
 # Nhật ký cập nhật NeoAmp (Changelog)
 
+## [v0.2.0] - 2026-12-23
+Bản nâng cấp lớn về trải nghiệm nghe nhạc, tiện ích hàng ngày và hiển thị Now Playing — giữ nguyên **SSD-Safe (0 byte media ghi đĩa)** và **WASAPI Exclusive (Bit-Perfect)**.
+
+### Tính năng mới
+- **Đọc & stream từng bài trong file `.zip` lớn trên Google Drive (RAM-only):**
+  - Đọc mục lục ZIP (hỗ trợ cả ZIP64) bằng HTTP `Range` mà không cần tải cả file `.zip`.
+  - Proxy HTTP cục bộ `127.0.0.1` thuần RAM (LRU 32 mục) hỗ trợ tua đầy đủ (`206 Partial Content`) cho entry `STORE` và giải nén luồng cho `DEFLATE`; tự lưu album `.zip` thành Playlist riêng.
+- **Lời bài hát đồng bộ (Synced Lyrics — LRCLIB + `.lrc` cục bộ):**
+  - Ưu tiên đọc file `.lrc` nằm cạnh file nhạc trên máy, tự tìm miễn phí qua **LRCLIB** nếu chưa có.
+  - Nút **`Lời`** ngay trên thanh đầu Now Playing, tự cuộn theo câu đang hát và bấm từng câu để tua nhanh.
+- **Hẹn giờ tắt nhạc (Sleep Timer):**
+  - Mốc nhanh `15 phút / 30 phút / 1 giờ / 3 giờ / tùy chỉnh`, tùy chọn **Tạm dừng nhạc** hoặc **Thoát app**, kèm badge đếm ngược trực tiếp.
+- **Nâng cấp UX thao tác hàng ngày:**
+  - **Drag & Drop native Windows (`WM_DROPFILES`):** Kéo thả file/thư mục từ Windows Explorer thẳng vào NeoAmp (không phụ thuộc package ngoài).
+  - **Kéo đổi độ rộng Split Deck:** Thanh chia cột kéo thả mượt, double-click để reset, tự lưu kích thước.
+  - **Smooth Audio Fade (~170ms):** Tăng/giảm âm lượng êm khi đổi bài / Pause / Resume (tự động tắt khi bật WASAPI Exclusive).
+  - **Lịch sử link đã mở:** Lưu trong SQLite, lọc tiếng Việt không dấu, bấm mở lại 1-click, xóa từng mục hoặc xóa tất cả.
+- **UX Playlist & Yêu thích thông minh:**
+  - Thêm bộ lọc **`♥ Yêu thích`** ngay trên thanh lọc nguồn.
+  - **Ghim Playlist** lên thanh lọc nhanh, tự cập nhật số lượng bài.
+  - Nút **`+` Thêm vào Playlist** trên từng dòng bài và Now Playing (hỗ trợ tạo playlist mới ngay trong popup).
+- **Nâng cấp hiển thị Now Playing:**
+  - **Trích xuất ảnh bìa nhúng thuần Dart** (MP3 `ID3v2 APIC/PIC`, FLAC `METADATA_BLOCK_PICTURE`, MP4/M4A/ALAC `covr`) + fallback `cover.jpg`/`folder.jpg` cùng thư mục.
+  - **Liquid Glass động:** Nền chuyển sắc mượt theo màu chủ đạo của ảnh bìa từng bài hát.
+  - **`P1` hiển thị ảnh bìa bo góc** và chế độ mới **`P3 Đĩa` (Vinyl Turntable)** với đĩa than xoay, nhãn bìa album, ánh sáng phản chiếu cố định và cần kim chuyển động mượt.
+
+### Kiểm thử
+- `flutter analyze --no-fatal-infos`: 0 lỗi, 0 cảnh báo.
+- `flutter test`: 26/26 unit tests passed.
+- `flutter build windows --release`: Thành công (`build\windows\x64\runner\Release\neoamp.exe`).
+
 ## [v0.1.1] - 2026-12-23
 Bản vá ổn định chuyển bài trên Windows (`media_kit` / `libmpv`).
 

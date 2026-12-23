@@ -10,7 +10,7 @@
 
 👉 **Tải bản mới nhất tại đây:** [Releases / Latest](https://github.com/abcshophoptac/neoamp/releases/latest)
 
-1. Tải file `NeoAmp-Windows-x64-v0.1.1-portable.zip`.
+1. Tải file `NeoAmp-Windows-x64-v0.2.0-portable.zip`.
 2. Giải nén ra thư mục bất kỳ và chạy **`neoamp.exe`** (bản portable, không cần cài đặt).
 3. *(Tùy chọn cho tính năng YouTube & Video Google Drive 1080p)*: Cài sẵn `yt-dlp` trong `PATH`, hoặc chép `yt-dlp.exe` vào máy và cấu hình đường dẫn trong mục **Cài đặt**.
 
@@ -20,12 +20,14 @@
 
 - **Chế độ `Nhạc | Video` & Tự nhận diện định dạng:**
   - **File / Thư mục trên máy:** Hỗ trợ nhạc Lossless/Hi-Res (`FLAC`, `ALAC`, `WAV`, `AIFF`, `APE`, `WV`, `OPUS`, `AAC`, `MP3`, `DSF`/`DFF`) và video (`MP4`, `MKV`, `WEBM`, `MOV`, `AVI`...).
-  - **Google Drive Public:** Dán link file lẻ hoặc cả thư mục chia sẻ (*"Bất kỳ ai có đường liên kết"*). Video ưu tiên luồng fast-start CDN 1080p; file nhạc giữ nguyên 100% chất lượng gốc.
+  - **Google Drive Public:** Dán link file lẻ, cả thư mục chia sẻ (*"Bất kỳ ai có đường liên kết"*), hoặc **file `.zip` album lớn** (đọc mục lục & stream từng bài thuần RAM qua HTTP `Range` mà không cần tải cả file). Video ưu tiên luồng fast-start CDN 1080p; file nhạc giữ nguyên 100% chất lượng gốc.
   - **YouTube & TikTok:** Hỗ trợ video lẻ và **full Playlist** (YouTube `/playlist?list=...`, `watch?v=...&list=PL...`; TikTok `/playlist/...`, `/collection/...`), tự lưu vào tab Playlist kèm **Auto-Update khi mở app** và nút làm mới **`↻`**.
   - **Theater Mode:** Phóng to video toàn cửa sổ kèm thanh điều khiển mờ (`Esc` để thoát).
 - **Trải nghiệm kiểu Winamp hiện đại:**
-  - Giao diện **Split Deck 2 cột** gọn gàng (Dark / Light, Minimalist / Liquid Glass).
-  - Chuyển đổi **P1 Gọn** ↔ **P2 Analog L/R VU Meter + Spectrum**.
+  - Giao diện **Split Deck 2 cột** gọn gàng, **kéo đổi độ rộng cột** (Dark / Light, **Liquid Glass đổi màu động theo ảnh bìa**).
+  - Chuyển đổi **`P1` (ảnh bìa)** ↔ **`VU` (Analog L/R VU Meter + Spectrum)** ↔ **`Đĩa` (P3 Đĩa than xoay có cần kim)**.
+  - **Lời bài hát đồng bộ** (`LRCLIB` + `.lrc` cục bộ, tự cuộn, bấm để tua) & **Hẹn giờ tắt nhạc** (15p / 30p / 1h / 3h / tùy chỉnh).
+  - **Kéo-thả** file/thư mục từ Windows Explorer vào app, **Audio Fade mượt**, **♥ Yêu thích**, **Ghim Playlist**, nút **`+` thêm nhanh vào Playlist** và **Lịch sử link đã mở**.
   - **Mini Mode** (`Ctrl+M`, không viền, kéo thả, ghim Always-on-Top).
   - **System Tray:** Bấm `_` ẩn mượt xuống khay hệ thống, bấm biểu tượng để mở lại tức thì kèm menu chuột phải nhanh.
 - **10-Band Equalizer & DSP:**
