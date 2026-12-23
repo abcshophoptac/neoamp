@@ -1,5 +1,21 @@
 # Nhật ký cập nhật NeoAmp (Changelog)
 
+## [v0.1.1] - 2026-12-23
+Bản vá ổn định chuyển bài trên Windows (`media_kit` / `libmpv`).
+
+### Sửa lỗi & Cải thiện
+- **Sửa triệt để lỗi `Can not open external file .` khi chuyển bài:** Chuyển sang dùng lệnh `change-list audio-files clr ""` và `change-list audio-files append <url>` thay vì gán `audio-files = ""` (trước đó `libmpv` xem chuỗi rỗng là 1 đường dẫn trống và đồng thời tách nhầm URL có dấu `;` trên Windows).
+- **Khắc phục tình trạng đứng ở `00:00` / mất tiếng dù UI & VU Meter hiển thị đang chạy:**
+  - Tuần tự hóa lệnh `playTrack()` / `stop()` trong `MediaKitAudioEngine` và thêm mã định danh yêu cầu (`_playRequestId`) trong `PlayerController` để chặn race condition khi chuyển bài liên tục hoặc đổi chế độ `Nhạc | Video`.
+  - Chuyển `gapless-audio` sang `no` để tránh kẹt audio output WASAPI khi chuyển bài qua `stop` + `open`, luôn reset `aid=auto`, và chỉ bật `cache-pause-initial` cho luồng mạng (`http/https`) thay vì file trên máy.
+  - Chặn phát trạng thái `playing` giả trong lúc đang mở bài hoặc khi phát sinh lỗi mở file; bổ sung kiểm tra tự unpause nếu `libmpv` kẹt ở trạng thái `pause=yes` sau `open(..., play: true)`.
+  - Ghi nhớ cài đặt `WASAPI Exclusive` nếu được nạp trước khi audio engine khởi tạo xong, và tự xóa banner lỗi cũ khi bắt đầu phát bài mới.
+
+### Kiểm thử
+- `flutter analyze --no-fatal-infos`: 0 lỗi, 0 cảnh báo.
+- `flutter test`: 19/19 unit tests passed (thêm 2 unit test cho `buildMpvExternalAudioCommands`).
+- `flutter build windows --release`: Thành công (`build\windows\x64\runner\Release\neoamp.exe`).
+
 ## [v0.1.0] - 2026-12-22
 Bản **Windows MVP** đầu tiên (Flutter + `media_kit`/`libmpv`), đóng gói Release ~`79 MB` (nhẹ hơn ~3.4x so với mốc tham chiếu NiQMelo Windows `270.6 MB`).
 
