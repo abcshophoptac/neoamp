@@ -6,11 +6,20 @@
 
 ---
 
-## Tải về & Cài đặt (Windows 10/11 64-bit)
+## Tải về & Cài đặt
 
 👉 **Tải bản mới nhất tại đây:** [Releases / Latest](https://github.com/abcshophoptac/neoamp/releases/latest)
 
-1. Tải file `NeoAmp-Windows-x64-v0.2.1-portable.zip`.
+### Android (Phone / Tablet / Android Box — `v0.3.0`)
+- Chọn đúng file APK theo kiến trúc CPU của thiết bị tại [Release v0.3.0](https://github.com/abcshophoptac/neoamp/releases/tag/v0.3.0):
+  - **`NeoAmp-Android-arm64-v8a-v0.3.0.apk`** — Khuyên dùng cho đa số điện thoại & tablet 64-bit hiện đại.
+  - **`NeoAmp-Android-armeabi-v7a-v0.3.0.apk`** — Dành cho thiết bị 32-bit cũ / Android Box.
+  - **`NeoAmp-Android-x86_64-v0.3.0.apk`** — Dành cho tablet x86_64 / giả lập.
+- Khi mở app lần đầu trên Android 13+, hãy bấm **Cho phép** quyền thông báo để hiển thị thanh điều khiển nhạc trên status bar và màn hình khóa.
+- Hỗ trợ tùy chọn phụ **"Disk Cache tạm (tự dọn lúc khởi động app)"** trong Cài đặt khi xem video 1080p dài trên 4G/5G yếu hoặc thiết bị cấu hình thấp.
+
+### Windows 10/11 64-bit (`v0.2.1`)
+1. Tải file `NeoAmp-Windows-x64-v0.2.1-portable.zip` tại [Release v0.2.1](https://github.com/abcshophoptac/neoamp/releases/tag/v0.2.1).
 2. Giải nén ra thư mục bất kỳ và chạy **`neoamp.exe`** (bản portable, không cần cài đặt).
 3. *(Tùy chọn cho tính năng YouTube & Video Google Drive 1080p)*: Cài sẵn `yt-dlp` trong `PATH`, hoặc chép `yt-dlp.exe` vào máy và cấu hình đường dẫn trong mục **Cài đặt**.
 

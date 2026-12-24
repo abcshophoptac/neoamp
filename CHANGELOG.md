@@ -1,5 +1,35 @@
 # Nhật ký cập nhật NeoAmp (Changelog)
 
+## [v0.3.0] - 2026-12-24
+Bản phát hành **Android APK** đầu tiên (`arm64-v8a`, `armeabi-v7a`, `x86_64`), hỗ trợ điện thoại, tablet và Android Box — ký phát hành chính thức (`v2/v3`) và đạt chuẩn `zipalign 16 KB page alignment`.
+
+### Tính năng & Cải tiến Android
+- **Đóng gói chuẩn đa thiết bị (Split-ABI):**
+  - `NeoAmp-Android-arm64-v8a-v0.3.0.apk` (đa số điện thoại & tablet 64-bit hiện đại).
+  - `NeoAmp-Android-armeabi-v7a-v0.3.0.apk` (thiết bị 32-bit cũ & Android Box).
+  - `NeoAmp-Android-x86_64-v0.3.0.apk` (tablet x86_64 / giả lập).
+- **Phát nhạc & video trực tuyến thuần Dart (không cần `yt-dlp`):**
+  - **YouTube:** Tích hợp InnerTube `VISIONOS` + `visitorData` (kèm kiểm tra `Range` nhanh, tự fallback `HLS`, làm mới `visitorData` và các client dự phòng `ANDROID`/`IOS`), hạn chế tối đa HTTP 403/429. Tự tắt preload nền cho YouTube trên mobile để tránh chạm giới hạn request.
+  - **TikTok & Google Drive Public:** Phát mượt trên di động, phát hiện rõ các trang HTML lỗi từ Google Drive (**Quota exceeded** / chưa bật quyền chia sẻ công khai) thay vì báo lỗi định dạng mơ hồ; bỏ qua cảnh báo TCP seek tạm thời khi tua stream từ xa.
+  - **Remote `.zip` Google Drive:** Hỗ trợ stream qua proxy HTTP cục bộ `127.0.0.1` thuần RAM (`network_security_config.xml` chỉ cho phép cleartext với `127.0.0.1` / `localhost`).
+- **Chạy nền & điều khiển hệ thống (`audio_service` + `audio_session`):**
+  - Hỗ trợ thông báo media trên **status bar / màn hình khóa** và nút tai nghe Bluetooth; tự xin quyền `POST_NOTIFICATIONS` trên Android 13+.
+  - Giữ Foreground Service & `PARTIAL_WAKE_LOCK` xuyên suốt khi đang phát, nạp hoặc buffer (`androidStopForegroundOnPause: false`).
+  - Tự động tạm dừng khi rút tai nghe / ngắt Bluetooth và nhường tiếng khi có cuộc gọi; tự tắt giải mã hình (`vid=no`) khi app xuống nền/tắt màn hình để phát nhạc bền và tiết kiệm pin.
+- **Chất lượng âm thanh & tùy chọn bộ nhớ đệm:**
+  - Chuyển đầu ra Android sang **`ao=audiotrack,opensles`** giúp âm lượng tương đương các ứng dụng nghe nhạc/video phổ biến; mặc định âm lượng khởi tạo trên mobile là `100%`.
+  - Bổ sung tùy chọn phụ **"Disk Cache tạm (tự dọn lúc khởi động app)"** (mặc định **TẮT** — thuần RAM), hữu ích khi xem video 1080p dài trên mạng 4G/5G yếu hoặc thiết bị cấu hình thấp / Android Box; tự động xóa sạch thư mục cache tạm mỗi lần mở app.
+- **Giao diện di động tối ưu:**
+  - Tự động mở màn **Now Playing** khi phát video trên màn hình hẹp (`< 720dp`), kèm biểu tượng mở rộng rõ ràng trên thanh đáy rút gọn.
+  - **Fullscreen / Theater Video:** Ẩn cả TopBar và thanh hệ thống (`immersiveSticky`), tự ẩn tiêu đề/nút điều khiển sau **3,5 giây** khi đang phát, chạm màn hình để bật/tắt lại.
+  - Thanh báo lỗi có thể **chạm vào** để mở hộp thoại **Chi tiết lỗi** (hiển thị đầy đủ `SelectableText` + nút **Sao chép**).
+  - Áp dụng hiệu ứng **Liquid Glass** cho cả danh sách chính lẫn màn Now Playing; `SettingsDialog` thích ứng màn hình hẹp (không bị cắt khung ngang); EQ mở dạng bottom sheet trên mobile.
+
+### Kiểm thử
+- `flutter analyze --no-fatal-infos --no-pub`: 0 lỗi, 0 cảnh báo.
+- `flutter test --no-pub`: 44/44 unit tests passed.
+- Xác thực APK: `apksigner verify` (`v2/v3`, `CN=NeoAmp`) và `zipalign -c -P 16 4` pass.
+
 ## [v0.2.1] - 2026-12-24
 Bản vá hỗ trợ mở file media trực tiếp từ Windows **Open with / Set as default app**.
 
@@ -26,12 +56,12 @@ Bản nâng cấp lớn về trải nghiệm nghe nhạc, tiện ích hàng ngà
   - Mốc nhanh `15 phút / 30 phút / 1 giờ / 3 giờ / tùy chỉnh`, tùy chọn **Tạm dừng nhạc** hoặc **Thoát app**, kèm badge đếm ngược trực tiếp.
 - **Nâng cấp UX thao tác hàng ngày:**
   - **Drag & Drop native Windows (`WM_DROPFILES`):** Kéo thả file/thư mục từ Windows Explorer thẳng vào NeoAmp (không phụ thuộc package ngoài).
-  - **Kéo đổi độ rộng Split Deck:** Thanh chia cột kéo thả mượt, double-click để reset, tự lưu kích thước.
+  - **Kéo đổi độ rộng Split Deck:** Thanh chia cột kéo thả mượt, double-click để reset, tự lưu `left_pane_width`.
   - **Smooth Audio Fade (~170ms):** Tăng/giảm âm lượng êm khi đổi bài / Pause / Resume (tự động tắt khi bật WASAPI Exclusive).
-  - **Lịch sử link đã mở:** Lưu trong SQLite, lọc tiếng Việt không dấu, bấm mở lại 1-click, xóa từng mục hoặc xóa tất cả.
+  - **Lịch sử link đã mở:** Bảng `link_history` (SQLite schema v3), lọc tiếng Việt không dấu, bấm mở lại 1-click, xóa từng mục hoặc xóa tất cả.
 - **UX Playlist & Yêu thích thông minh:**
   - Thêm bộ lọc **`♥ Yêu thích`** ngay trên thanh lọc nguồn.
-  - **Ghim Playlist** lên thanh lọc nhanh, tự cập nhật số lượng bài.
+  - **Ghim Playlist** (`is_pinned`) lên thanh lọc nhanh, tự cập nhật số lượng bài.
   - Nút **`+` Thêm vào Playlist** trên từng dòng bài và Now Playing (hỗ trợ tạo playlist mới ngay trong popup).
 - **Nâng cấp hiển thị Now Playing:**
   - **Trích xuất ảnh bìa nhúng thuần Dart** (MP3 `ID3v2 APIC/PIC`, FLAC `METADATA_BLOCK_PICTURE`, MP4/M4A/ALAC `covr`) + fallback `cover.jpg`/`folder.jpg` cùng thư mục.
