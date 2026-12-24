@@ -1,5 +1,17 @@
 # Nhật ký cập nhật NeoAmp (Changelog)
 
+## [v0.2.1] - 2026-12-24
+Bản vá hỗ trợ mở file media trực tiếp từ Windows **Open with / Set as default app**.
+
+### Sửa lỗi & Cải thiện
+- **Hỗ trợ mở file khi khởi động (Cold Start):** `main(List<String> args)` tiếp nhận đường dẫn file từ Windows Shell, tự lọc các flag không hợp lệ, thêm vào thư viện & hàng đợi, tự chuyển sang chế độ **Video** nếu là file video, và phát ngay lập tức.
+- **Chế độ Single-Instance trên Windows (`Warm Start`):** Dùng mutex `Local\NeoAmp_SingleInstance_Mutex` kết hợp `WM_COPYDATA` chuyển đường dẫn file sang cửa sổ NeoAmp đang chạy (hoặc đang ẩn dưới System Tray), tự khôi phục/focus cửa sổ và phát ngay mà không mở thêm tiến trình mới.
+
+### Kiểm thử
+- `flutter analyze --no-fatal-infos`: 0 lỗi, 0 cảnh báo.
+- `flutter test`: 27/27 unit tests passed (thêm unit test cho `filterLaunchMediaArgs`).
+- `flutter build windows --release`: Thành công (`build\windows\x64\runner\Release\neoamp.exe`).
+
 ## [v0.2.0] - 2026-12-23
 Bản nâng cấp lớn về trải nghiệm nghe nhạc, tiện ích hàng ngày và hiển thị Now Playing — giữ nguyên **SSD-Safe (0 byte media ghi đĩa)** và **WASAPI Exclusive (Bit-Perfect)**.
 

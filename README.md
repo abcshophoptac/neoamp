@@ -10,7 +10,7 @@
 
 👉 **Tải bản mới nhất tại đây:** [Releases / Latest](https://github.com/abcshophoptac/neoamp/releases/latest)
 
-1. Tải file `NeoAmp-Windows-x64-v0.2.0-portable.zip`.
+1. Tải file `NeoAmp-Windows-x64-v0.2.1-portable.zip`.
 2. Giải nén ra thư mục bất kỳ và chạy **`neoamp.exe`** (bản portable, không cần cài đặt).
 3. *(Tùy chọn cho tính năng YouTube & Video Google Drive 1080p)*: Cài sẵn `yt-dlp` trong `PATH`, hoặc chép `yt-dlp.exe` vào máy và cấu hình đường dẫn trong mục **Cài đặt**.
 
