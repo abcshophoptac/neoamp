@@ -1,5 +1,32 @@
 # Nhật ký cập nhật NeoAmp (Changelog)
 
+## [v0.4.1] - 2026-12-25
+Bản nâng cấp lớn chuẩn **Mobile Standard** cho Android (`MobileShell` độc lập, Picture-in-Picture, WakeLock, tự nối lại khi đổi mạng, quét thư viện `MediaStore` có bộ lọc) và khắc phục triệt để thanh điều khiển **Status Bar / Lock Screen** & phát nền.
+
+### Sửa lỗi gốc rễ (Chạy nền & Status Bar / Lock Screen)
+- **Thay thế `audio_service` bằng `NeoAmpMediaService` thuần AndroidX (`MediaSessionCompat` + `NotificationCompat.MediaStyle`):** Khắc phục triệt để tình trạng mất thông báo điều khiển trên thanh trạng thái / màn hình khóa và ngắt nhạc sau 1–2 phút khi tắt màn hình.
+- **Giữ kết nối & CPU khi chạy nền:** Bật `FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK`, `PowerManager.PARTIAL_WAKE_LOCK` và `WifiManager.WifiLock` xuyên suốt lúc phát/nạp/buffer, kèm hỗ trợ nút điều khiển tai nghe Bluetooth (`prev / play-pause / next / seek / stop`).
+- **Tự động chuyển bài nền an toàn:** Đánh dấu trạng thái nền khi tắt màn hình để tự chọn luồng audio khi chuyển sang bài tiếp theo (YouTube/TikTok) mà không chạm SurfaceTexture đã giải phóng.
+
+### Kiến trúc & Tính năng Mobile mới (`M1 + M2 + M3`)
+- **Tách riêng `MobileShell` độc lập:** Giao diện di động có **Bottom Navigation (`Hàng đợi`, `Thư viện`, `Playlist`)**, **Floating Mini Player** (vuốt lên mở Now Playing, thanh tiến trình mảnh), **vuốt xuống** đóng Now Playing — giữ nguyên 100% `HomeShell` Desktop.
+- **Điều hướng chuẩn Android (`PopScope`):** Nút Back hệ thống lần lượt thoát Theater → đóng Now Playing → đóng tìm kiếm → về tab `Hàng đợi` → nhấn 2 lần trong 2 giây để thoát.
+- **Picture-in-Picture (PiP) & WakeLock:** Tự giữ sáng màn hình khi đang phát Video (`FLAG_KEEP_SCREEN_ON`); bấm Home hoặc nút PiP thu nhỏ thành cửa sổ nổi `16:9`.
+- **Auto-Landscape Theater:** Xoay ngang tự phóng to Video fullscreen (`immersiveSticky`), tự ẩn điều khiển sau 3,5 giây (chạm bật/tắt), xoay dọc tự thu nhỏ.
+- **Tự nối lại khi đổi mạng (`ConnectivityManager.NetworkCallback`):** Chuyển Wi-Fi ↔ 4G/5G hoặc đổi sóng sẽ tự làm mới stream và phát tiếp đúng mốc thời gian.
+- **Quét bộ nhớ máy `MediaStore` kèm Pop-up bộ lọc:** Tùy chọn loại file (`Nhạc`, `Video`), **Chỉ thư mục chuẩn** (`Music, Download, Movies, DCIM`), **Bỏ qua âm hệ thống / nhạc chuông / ghi âm cuộc gọi** (mặc định BẬT), thời lượng tối thiểu (`Tất cả / 15s / 30s / 60s`), và từ khóa thư mục tùy chỉnh.
+
+### Nâng cấp quản lý danh sách
+- **Nhấn & giữ (Long-press) mọi bài hát:** Mở menu thao tác nhanh (`Phát ngay`, `Chọn nhiều`, `Chọn tất cả`, `Thêm vào Hàng đợi`, `Lưu vào Playlist`, `Yêu thích`, `Xóa`).
+- **Chế độ chọn nhiều (Multi-Select) & Xóa tất cả Thư viện:** Xóa các mục đã chọn hoặc xóa toàn bộ Thư viện (có hộp thoại xác nhận, không xóa file gốc trên máy).
+- **Đồng nhất sắp xếp (`Mới nhất / Cũ nhất / Tên A → Z / Tên Z → A / Ca sĩ A → Z`):** Nút sắp xếp chung trên cả **Hàng đợi** lẫn **Thư viện**, lưu mặc định cá nhân trong **Cài đặt** (giữ nguyên bài đang phát khi đổi thứ tự).
+
+### Kiểm thử
+- `flutter analyze --no-fatal-infos --no-pub`: 0 lỗi, 0 cảnh báo.
+- `flutter test --no-pub`: 53/53 unit tests passed.
+- Xác thực APK: `apksigner verify` (`v2/v3`, `CN=NeoAmp`) và `zipalign -c -P 16 4` pass.
+- Bản Desktop Windows (`windows/` & `HomeShell`): Không bị ảnh hưởng.
+
 ## [v0.3.0] - 2026-12-24
 Bản phát hành **Android APK** đầu tiên (`arm64-v8a`, `armeabi-v7a`, `x86_64`), hỗ trợ điện thoại, tablet và Android Box — ký phát hành chính thức (`v2/v3`) và đạt chuẩn `zipalign 16 KB page alignment`.
 

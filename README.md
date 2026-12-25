@@ -10,13 +10,13 @@
 
 👉 **Tải bản mới nhất tại đây:** [Releases / Latest](https://github.com/abcshophoptac/neoamp/releases/latest)
 
-### Android (Phone / Tablet / Android Box — `v0.3.0`)
-- Chọn đúng file APK theo kiến trúc CPU của thiết bị tại [Release v0.3.0](https://github.com/abcshophoptac/neoamp/releases/tag/v0.3.0):
-  - **`NeoAmp-Android-arm64-v8a-v0.3.0.apk`** — Khuyên dùng cho đa số điện thoại & tablet 64-bit hiện đại.
-  - **`NeoAmp-Android-armeabi-v7a-v0.3.0.apk`** — Dành cho thiết bị 32-bit cũ / Android Box.
-  - **`NeoAmp-Android-x86_64-v0.3.0.apk`** — Dành cho tablet x86_64 / giả lập.
-- Khi mở app lần đầu trên Android 13+, hãy bấm **Cho phép** quyền thông báo để hiển thị thanh điều khiển nhạc trên status bar và màn hình khóa.
-- Hỗ trợ tùy chọn phụ **"Disk Cache tạm (tự dọn lúc khởi động app)"** trong Cài đặt khi xem video 1080p dài trên 4G/5G yếu hoặc thiết bị cấu hình thấp.
+### Android (Phone / Tablet / Android Box — `v0.4.1`)
+- Chọn đúng file APK theo kiến trúc CPU của thiết bị tại [Release v0.4.1](https://github.com/abcshophoptac/neoamp/releases/tag/v0.4.1):
+  - **`NeoAmp-Android-arm64-v8a-v0.4.1.apk`** — Khuyên dùng cho đa số điện thoại & tablet 64-bit hiện đại.
+  - **`NeoAmp-Android-armeabi-v7a-v0.4.1.apk`** — Dành cho thiết bị 32-bit cũ / Android Box.
+  - **`NeoAmp-Android-x86_64-v0.4.1.apk`** — Dành cho tablet x86_64 / giả lập.
+- Khi mở app lần đầu trên Android 13+, hãy bấm **Cho phép** quyền thông báo để hiển thị thanh điều khiển nhạc (`Prev / Play-Pause / Next`) trên status bar và màn hình khóa.
+- Hỗ trợ đầy đủ chuẩn Mobile: **`MobileShell` riêng** (Bottom Nav, Mini Player vuốt lên/xuống, nhấn giữ chọn nhiều), **Picture-in-Picture (PiP)**, **WakeLock giữ sáng khi xem Video**, **Xoay ngang tự phóng to fullscreen**, **Tự nối lại khi đổi Wi-Fi ↔ 4G/5G**, **Quét thư viện `MediaStore` có bộ lọc** (bỏ qua âm hệ thống/ghi âm), **Sắp xếp đồng nhất**, **Xóa hàng loạt trong Thư viện**, và tùy chọn **"Disk Cache tạm (tự dọn lúc khởi động app)"**.
 
 ### Windows 10/11 64-bit (`v0.2.1`)
 1. Tải file `NeoAmp-Windows-x64-v0.2.1-portable.zip` tại [Release v0.2.1](https://github.com/abcshophoptac/neoamp/releases/tag/v0.2.1).
